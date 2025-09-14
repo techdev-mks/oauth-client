@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Home Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        h1 { color: #333; }
+        p { color: #666; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+        }
+        .button.logout { background-color: #dc3545; }
+        .button:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the OAuth2 Client Demo!</h1>
+        <p>This is the home page. You can access it without logging in.</p>
+
+        <div sec:authorize="!isAuthenticated()">
+            <p>You are not logged in.</p>
+            <!-- This link initiates the OAuth2 flow with our custom Authorization Server -->
+            <a th:href="@{/oauth2/authorization/my-oauth-client}" class="button">Login with My Auth Server</a>
+        </div>
+
+        <div sec:authorize="isAuthenticated()">
+            <p>You are logged in as <span sec:authentication="name"></span>.</p>
+            <a th:href="@{/secured}" class="button">Go to Secured Page</a>
+            <a th:href="@{/fetch-auth-server-messages}" class="button">Fetch Messages (Auth Server)</a>
+            <a th:href="@{/fetch-students}" class="button">Fetch Students (Student Service)</a>
+            <a th:href="@{/logout}" class="button logout">Logout</a>
+        </div>
+
+        <p><a th:href="@{/public}">Visit Public Page</a></p>
+    </div>
+</body>
+</html>
